@@ -24,6 +24,7 @@
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
   --container: 740px;
+  --nav-height: 64px;
 }
 
 *, *::before, *::after {
@@ -122,7 +123,7 @@ main,
   align-items: center;
   justify-content: flex-end;
   gap: 1.5rem;
-  min-height: 64px;
+  min-height: var(--nav-height);
 }
 
 .nav-mark {
@@ -165,6 +166,9 @@ main,
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   grid-template-areas: "copy galaxy";
   align-items: center;
+  align-content: center;
+  min-height: calc(100vh - var(--nav-height));
+  min-height: calc(100dvh - var(--nav-height));
   gap: 0 clamp(2rem, 4vw, 4rem);
   padding-block: clamp(1.5rem, 3vw, 3rem);
 }
