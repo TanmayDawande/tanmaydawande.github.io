@@ -39,6 +39,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add blog.html blog/ feed.xml css/code.css
+          git add blog.html blog/ feed.xml
           git diff --cached --quiet && echo "Nothing changed." || git commit -m "Build blog [skip ci]"
           git push
