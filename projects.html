@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
+  <body class="projects-page">
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <ul class="nav-links">
@@ -22,21 +22,18 @@
       </nav>
     </header>
 
-    <main class="container page-main">
-      <section style="padding-bottom: 2rem;">
-        <div class="section-heading">
-          <h2>Projects</h2>
-          <span class="section-sub">all repositories</span>
-        </div>
-
-        <div id="project-grid" class="project-grid" aria-live="polite"></div>
-
-        <div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);">
-          <a class="section-footer-link" href="https://github.com/TanmayDawande" target="_blank" rel="noopener noreferrer">
-            visit github profile ↗
-          </a>
-        </div>
-      </section>
+    <main class="container page-main project-catalog">
+      <header class="catalog-heading">
+        <h1>Projects</h1>
+        <span class="section-sub">all repositories</span>
+      </header>
+      <img class="space-art lander-art" src="assets/lunar-lander.svg" width="984" height="702" alt="A lunar lander on a cratered plain, with Earth above the horizon." />
+      <div id="project-grid" class="project-grid" aria-live="polite"></div>
+      <div class="catalog-footer">
+        <a class="section-footer-link" href="https://github.com/TanmayDawande" target="_blank" rel="noopener noreferrer">
+          visit github profile ↗
+        </a>
+      </div>
     </main>
 
     <footer class="container site-footer">

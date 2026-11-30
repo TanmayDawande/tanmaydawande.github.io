@@ -85,7 +85,7 @@
   }
 
   function initAsciiField() {
-    if (document.getElementById("ascii-bg")) return;
+    if (document.querySelector(".observatory, .space-art, #ascii-bg")) return;
 
     const canvas = document.createElement("canvas");
     canvas.id = "ascii-bg";

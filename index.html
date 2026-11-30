@@ -10,10 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="css/styles.css" />
   </head>
-  <body>
-    <div class="flower" aria-hidden="true"><div class="flower__drift"><img class="flower__img" src="assets/flower.webp" alt="" width="888" height="1180" decoding="async"></div></div>
-    <div class="page-wrapper">
-      <header class="site-header">
+  <body class="home-page">
+    <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <ul class="nav-links">
           <li><a href="index.html" aria-current="page">home</a></li>
@@ -26,21 +24,28 @@
 
     <main class="container">
       <section class="hero" id="top">
-        <pre id="hero-title" aria-label="Tanmay Dawande">   ░██
+        <div class="hero-copy">
+          <pre id="hero-title" aria-label="Tanmay Dawande">   ░██
    ░██
 ░████████  ░██████   ░████████  ░█████████████   ░███████
    ░██          ░██  ░██    ░██ ░██   ░██   ░██ ░██    ░██
    ░██     ░███████  ░██    ░██ ░██   ░██   ░██ ░█████████
    ░██    ░██   ░██  ░██    ░██ ░██   ░██   ░██ ░██
     ░████  ░█████░██ ░██    ░██ ░██   ░██   ░██  ░███████</pre>
-        <p class="hero-bio">
-          I'm Tanmay Dawande, a 2nd year computer science student at VIT Vellore. Interested in how systems work beneath abstractions—building socket protocols, cryptography from scratch, and minimal personal software.
-        </p>
-        <div class="hero-links">
-          <a href="#projects">projects ↓</a>
-          <a href="blog.html">blog →</a>
-          <a href="#contact">contact →</a>
+          <p class="hero-bio">
+            I'm Tanmay Dawande, a 2nd year computer science student at VIT Vellore. Interested in how systems work beneath abstractions—building socket protocols, cryptography from scratch, and minimal personal software.
+          </p>
+          <div class="hero-links">
+            <a href="#projects">projects ↓</a>
+            <a href="blog.html">blog →</a>
+            <a href="#contact">contact →</a>
+          </div>
         </div>
+        <figure class="space-art galaxy-scene" aria-label="Blue ASCII spiral galaxy with a fast-turning core and a slowly orbiting halo">
+          <img src="assets/spiral-galaxy.svg" width="1060" height="714" alt="" />
+          <canvas id="galaxy-animation" width="1060" height="714" aria-hidden="true" hidden></canvas>
+          <button class="rotation-control" type="button" aria-controls="galaxy-animation" hidden>Pause rotation</button>
+        </figure>
       </section>
 
       <section id="projects" class="section">
@@ -95,25 +100,8 @@
       <span>© <span id="year"></span> Tanmay Dawande</span>
       <span>Pune, India</span>
     </footer>
-  </div>
 
-  <script src="js/script.js"></script>
-  <script>
-    (function () {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var drift = document.querySelector('.flower__drift');
-      if (!drift) return;
-      var ticking = false;
-      window.addEventListener('scroll', function () {
-        if (!ticking) {
-          window.requestAnimationFrame(function () {
-            drift.style.setProperty('--py', (window.scrollY * -0.12).toFixed(2) + 'px');
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
-    })();
-  </script>
-</body>
+    <script src="js/script.js"></script>
+    <script src="js/galaxy.js"></script>
+  </body>
 </html>

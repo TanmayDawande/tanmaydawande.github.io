@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="alternate" type="application/rss+xml" title="Tanmay Dawande - Blog" href="feed.xml" />
   </head>
-  <body>
+  <body class="blog-index">
     <header class="site-header">
       <nav class="nav container" aria-label="Main navigation">
         <ul class="nav-links">
@@ -24,10 +24,11 @@
     </header>
 
     <main class="container page-main">
-      <section style="padding-bottom: 2rem;">
-        <div class="section-heading">
-          <h2>Writing</h2>
-        </div>
+      <section class="writing-list">
+        <header class="writing-heading">
+          <div class="observatory" aria-hidden="true"></div>
+          <h1>Writing</h1>
+        </header>
         {{BODY}}
       </section>
     </main>

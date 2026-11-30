@@ -3,10 +3,6 @@
 :root {
   color-scheme: dark;
 
-  /* Flower Settings */
-  --flower-opacity: 0.42;
-  --flower-height: 118vh;
-
   /* Pure Grayscale Palette */
   --bg: #090909;
   --surface: #101010;
@@ -51,6 +47,21 @@ body {
   line-height: 1.65;
 }
 
+/* One continuous sky from the navigation down to the footer. */
+:is(.home-page, .projects-page, .blog-index) {
+  min-height: 100vh;
+  background-image: url("../assets/starfield.svg");
+  background-size: 53rem auto;
+}
+
+.home-page {
+  background-image:
+    radial-gradient(ellipse 49rem 24rem at 77% 18rem, rgb(35 58 98 / 15%), transparent),
+    url("../assets/starfield.svg");
+  background-size: auto, 53rem auto;
+  background-repeat: no-repeat, repeat;
+}
+
 ::selection {
   background: #242424;
   color: #ffffff;
@@ -74,49 +85,6 @@ a:focus-visible {
 .container {
   width: min(100% - 2.5rem, var(--container));
   margin-inline: auto;
-}
-
-/* Flower Background */
-.flower {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.flower__drift {
-  position: absolute;
-  inset: 0;
-  transform: translate3d(0, var(--py, 0px), 0);
-  will-change: transform;
-}
-
-.flower__img {
-  position: absolute;
-  top: 62%;
-  right: 0vw;
-  height: var(--flower-height, 118vh);
-  width: auto;
-  max-width: none;
-  translate: 0 -50%;
-  opacity: var(--flower-opacity, 0.42);
-  mix-blend-mode: screen;
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 98%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 0%, black 98%, transparent 100%);
-}
-
-.flower::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(circle at calc(100% - 22vw) 45%, transparent 35%, transparent 65%, rgba(10, 10, 10, 0.9) 95%);
-}
-
-.page-wrapper {
-  position: relative;
-  z-index: 1;
 }
 
 /* Ambient Canvas */
@@ -191,8 +159,72 @@ main,
 
 /* Hero Section */
 .hero {
-  padding-top: 5.5rem;
-  padding-bottom: 5.5rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "copy galaxy";
+  align-items: center;
+  gap: 0 clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 3vw, 3rem);
+}
+
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  grid-area: copy;
+  padding-block: 2rem;
+  container-type: inline-size;
+}
+
+.space-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.galaxy-scene {
+  grid-area: galaxy;
+  position: relative;
+  aspect-ratio: 1060 / 714;
+  margin: 0;
+}
+
+.galaxy-scene img,
+.galaxy-scene canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.galaxy-scene canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.galaxy-scene [hidden] {
+  display: none;
+}
+
+.rotation-control {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  pointer-events: auto;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px dotted var(--border-strong);
+  background: transparent;
+  color: var(--text-secondary);
+  font: 0.72rem var(--font-mono);
+  cursor: pointer;
+}
+
+.rotation-control:is(:hover, :focus-visible) {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
 }
 
 .hero-kicker {
@@ -208,7 +240,7 @@ main,
   margin: 0 0 1.75rem;
   padding: 0;
   font-family: Consolas, "SF Mono", Menlo, Monaco, "DejaVu Sans Mono", "Courier New", monospace;
-  font-size: clamp(0.48rem, 1.6vw, 1.05rem);
+  font-size: min(2.75cqi, 1.05rem);
   line-height: 1.15;
   color: var(--text-primary);
   overflow: hidden;
@@ -244,13 +276,15 @@ main,
 .hero-bio {
   max-width: 34rem;
   margin: 1.75rem 0 0;
-  color: var(--text-secondary);
   font-size: 1.05rem;
   line-height: 1.7;
+  color: #c1bec0;
+  text-shadow: 0 1px 4px var(--bg);
 }
 
 .hero-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   margin-top: 2rem;
   font-family: var(--font-mono);
@@ -641,6 +675,146 @@ main,
   grid-template-columns: 1fr;
 }
 
+:is(.blog-index, .home-page, .projects-page) .container {
+  width: min(100% - 2.5rem, 80rem);
+}
+
+:is(.blog-index, .projects-page) .page-main {
+  padding-block: clamp(3rem, 7vw, 6.5rem);
+}
+
+.writing-list {
+  width: 46%;
+  max-width: 38rem;
+}
+
+.project-catalog {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas: "heading art" "cards art" "footer art";
+  gap: 1.75rem clamp(2rem, 4vw, 4rem);
+}
+
+.catalog-heading {
+  grid-area: heading;
+  align-self: end;
+}
+
+.lander-art {
+  grid-area: art;
+  align-self: start;
+  margin-top: clamp(3rem, 8vw, 8rem);
+}
+
+.project-catalog .project-grid {
+  grid-area: cards;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.catalog-footer {
+  grid-area: footer;
+}
+
+.catalog-footer .section-footer-link {
+  margin-top: 0;
+}
+
+.catalog-heading h1,
+.writing-heading h1 {
+  position: relative;
+  margin: 0 0 1.25rem;
+  font: 400 clamp(3.5rem, 6vw, 5.5rem)/0.98 var(--font-serif);
+  letter-spacing: -0.045em;
+}
+
+/* The scene is typeset entirely in ASCII and painted once, even without JS. */
+.observatory {
+  position: absolute;
+  inset: 1rem -0.75rem 1rem 46%;
+  pointer-events: none;
+  background: url("../assets/observatory.svg") center / contain no-repeat;
+}
+
+@media (max-width: 54rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "galaxy" "bio" "links";
+    padding-block: 2rem;
+    gap: 0;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  #hero-title {
+    grid-area: name;
+    font-size: min(calc((100vw - 2.5rem) * 0.0275), 1.05rem);
+    margin: 0;
+  }
+
+  .galaxy-scene {
+    width: min(100%, 31rem);
+    justify-self: end;
+  }
+
+
+  .hero-bio {
+    grid-area: bio;
+    margin: 1.25rem 0 0;
+  }
+
+  .hero-links {
+    grid-area: links;
+    gap: 0.65rem 1.1rem;
+    margin-top: 1.25rem;
+  }
+
+  .projects-page .page-main {
+    padding-top: 1rem;
+  }
+
+  .project-catalog {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
+    grid-template-areas: "heading art" "cards cards" "footer footer";
+    gap: 1.5rem 0.5rem;
+  }
+
+  .lander-art {
+    max-width: 24rem;
+    justify-self: end;
+    margin-top: 0;
+  }
+
+  .blog-index .page-main {
+    padding-top: 0;
+  }
+
+  .writing-list {
+    width: 100%;
+    max-width: none;
+  }
+
+  .writing-heading {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(14rem, 38vw, 20rem);
+    margin-bottom: 1rem;
+  }
+
+  .writing-heading h1 {
+    margin: 0;
+  }
+
+  .observatory {
+    inset: 0 -0.75rem 0 0;
+    background-size: clamp(22rem, 76%, 32rem) auto;
+    background-position: right top;
+    mask-image: linear-gradient(to right, transparent, black 38%);
+  }
+}
+
 .card-bar {
   display: flex;
   align-items: center;
@@ -699,15 +873,6 @@ main,
     scroll-behavior: auto;
   }
 
-  .flower__img {
-    animation: none;
-  }
-
-  .flower__drift {
-    transform: none;
-    will-change: auto;
-  }
-
   .project-card,
   .card-arrow,
   .card-bar .arrow,
@@ -722,25 +887,25 @@ main,
 }
 
 /* Responsive */
-@media (max-width: 760px) {
-  :root {
-    --flower-height: 105vh;
-    --flower-opacity: 0.3;
-  }
-
-  .flower__img {
-    right: auto;
-    left: 50%;
-    translate: -50% -50%;
-    top: 68%;
-  }
-
-  .flower::after {
-    background: radial-gradient(circle at 50% 50%, transparent 25%, transparent 60%, #0a0a0a 90%);
-  }
-}
-
 @media (max-width: 640px) {
+  .project-catalog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "heading" "cards" "footer";
+  }
+
+  .lander-art {
+    grid-area: heading;
+    width: min(84%, 22rem);
+    margin-bottom: 2.5rem;
+    mask-image: linear-gradient(115deg, transparent, black 28%);
+  }
+
+  .catalog-heading {
+    z-index: 1;
+    width: fit-content;
+    text-shadow: 0 2px 8px var(--bg);
+  }
+
   .project-grid {
     grid-template-columns: 1fr;
   }
